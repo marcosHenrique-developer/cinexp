@@ -1,0 +1,26 @@
+{
+  "name": "cinex-api",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @cinex/api dev",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @cinex/db generate",
+    "db:migrate": "pnpm --filter @cinex/db migrate",
+    "db:studio": "pnpm --filter @cinex/db studio",
+    "worker": "pnpm --filter @cinex/worker cli",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# datasets baixados (MovieLens, IMDb) e artefatos de treino
+data/
+models/
+
+# logs
+*.log
+.DS_Store

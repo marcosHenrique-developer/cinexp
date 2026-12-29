@@ -1,0 +1,20 @@
+{
+  "name": "@cinex/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cinex/catalog": "workspace:*",
+    "@cinex/db": "workspace:*",
+    "@cinex/ml": "workspace:*",
+    "@tensorflow/tfjs": "^4.22.0",
+    "croner": "^11.1.0",
+    "csv-parse": "^6.1.0",
+    "drizzle-orm": "^0.45.4"
+  }
+}

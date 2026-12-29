@@ -1,0 +1,82 @@
+# Ambiente local completo:
+#   docker compose up -d --build      -> banco + migrations + API + worker agendado
+#   docker compose up -d db           -> só o banco (pra rodar api/worker com pnpm na máquina)
+#
+# Os containers leem o .env, mas DATABASE_URL é trocada pelo endereço interno do banco.
+
+x-app: &app
+  build: .
+  image: cinex-api:local
+  env_file: .env
+  environment:
+    DATABASE_URL: postgres://cinex:cinex@db:5432/cinex
+    DATABASE_POOLER: "false"
+  restart: unless-stopped
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: cinex_db
+    environment:
+      POSTGRES_USER: cinex
+      POSTGRES_PASSWORD: cinex
+      POSTGRES_DB: cinex
+    ports:
+      - "5434:5432"
+    volumes:
+      - cinex_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cinex"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    <<: *app
+    container_name: cinex_migrate
+    command: ["pnpm", "db:migrate"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    container_name: cinex_api
+    command: ["pnpm", "--filter", "@cinex/api", "start"]
+    environment:
+      DATABASE_URL: postgres://cinex:cinex@db:5432/cinex
+      DATABASE_POOLER: "false"
+      HOST: 0.0.0.0
+      PORT: "3333"
+    ports:
+      - "3333:3333"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Processo contínuo: catálogo todo dia às 04:00; treino segunda, quarta e sexta à meia-noite.
+  worker:
+    <<: *app
+    container_name: cinex_worker
+    command: ["pnpm", "--filter", "@cinex/worker", "cli", "schedule"]
+    environment:
+      DATABASE_URL: postgres://cinex:cinex@db:5432/cinex
+      DATABASE_POOLER: "false"
+      MOVIELENS_DATASET: data/ml-32m/ml-32m
+      TRAIN_SINCE: "2010"
+      TRAIN_MAX_USERS: "30000"
+      TRAIN_MAX_EXAMPLES: "500000"
+      TRAIN_EPOCHS: "10"
+      TRAIN_BACKEND: wasm
+      TRAIN_CRON: "0 0 * * 1,3,5"
+      CATALOG_CRON: "0 4 * * *"
+      CRON_TIMEZONE: America/Sao_Paulo
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  cinex_db_data:

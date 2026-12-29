@@ -1,0 +1,4883 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/movies/popular": {
+      "get": {
+        "operationId": "MoviesController_popular",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "tmdbId": {
+                        "type": "number"
+                      },
+                      "imdbId": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "originalTitle": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "overview": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseDate": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseYear": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "runtime": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "genres": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "label"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "posterUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "backdropUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "popularity": {
+                        "nullable": true,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "tmdbId",
+                      "imdbId",
+                      "title",
+                      "originalTitle",
+                      "overview",
+                      "releaseDate",
+                      "releaseYear",
+                      "runtime",
+                      "genres",
+                      "posterUrl",
+                      "backdropUrl",
+                      "popularity"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Filmes populares",
+        "tags": [
+          "filmes"
+        ]
+      }
+    },
+    "/movies/search": {
+      "get": {
+        "description": "Com intent=date, as sugestões seguem o gosto intermediário do casal e a busca entra no próximo treino.",
+        "operationId": "MoviesController_search",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          {
+            "name": "intent",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "description": "date = busca para assistir com o par",
+              "type": "string",
+              "enum": [
+                "date"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "films": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "filmes que bateram com a busca"
+                    },
+                    "suggestions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "filmes parecidos com o resultado, no mesmo clima"
+                    }
+                  },
+                  "required": [
+                    "films",
+                    "suggestions"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "Busca por título. Devolve os filmes encontrados e sugestões parecidas.",
+        "tags": [
+          "filmes"
+        ]
+      }
+    },
+    "/movies/{id}": {
+      "get": {
+        "operationId": "MoviesController_details",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "number"
+                    },
+                    "tmdbId": {
+                      "type": "number"
+                    },
+                    "imdbId": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "originalTitle": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "overview": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "releaseDate": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "releaseYear": {
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "runtime": {
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "genres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "posterUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "backdropUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "popularity": {
+                      "nullable": true,
+                      "type": "number"
+                    },
+                    "externalRatings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "enum": [
+                              "tmdb",
+                              "imdb",
+                              "rotten_tomatoes",
+                              "metacritic"
+                            ]
+                          },
+                          "score": {
+                            "type": "number",
+                            "description": "0 a 10"
+                          },
+                          "votes": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "source",
+                          "score",
+                          "votes"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "community": {
+                      "type": "object",
+                      "properties": {
+                        "averageScore": {
+                          "nullable": true,
+                          "description": "média das estrelas do Cinex (0.5–5)",
+                          "type": "number"
+                        },
+                        "ratingsCount": {
+                          "type": "number"
+                        },
+                        "favoritesCount": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "averageScore",
+                        "ratingsCount",
+                        "favoritesCount"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "me": {
+                      "nullable": true,
+                      "description": "estado do usuário logado; null sem login",
+                      "type": "object",
+                      "properties": {
+                        "favorite": {
+                          "type": "boolean"
+                        },
+                        "score": {
+                          "nullable": true,
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "favorite",
+                        "score"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "tmdbId",
+                    "imdbId",
+                    "title",
+                    "originalTitle",
+                    "overview",
+                    "releaseDate",
+                    "releaseYear",
+                    "runtime",
+                    "genres",
+                    "posterUrl",
+                    "backdropUrl",
+                    "popularity",
+                    "externalRatings",
+                    "community",
+                    "me"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Filme não encontrado"
+          }
+        },
+        "summary": "Detalhes do filme, notas externas e da comunidade",
+        "tags": [
+          "filmes"
+        ]
+      }
+    },
+    "/movies/{id}/similar": {
+      "get": {
+        "operationId": "MoviesController_similar",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "movie": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "score": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "movie",
+                      "score"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Filmes parecidos (vizinhos no espaço de vetores)",
+        "tags": [
+          "filmes",
+          "recomendação"
+        ]
+      }
+    },
+    "/recommendations": {
+      "get": {
+        "operationId": "RecommendationsController_recommendations",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "model",
+                        "taste",
+                        "couple",
+                        "popular"
+                      ],
+                      "description": "taste = só o gosto declarado; couple = média dos dois; popular = sem sinal suficiente"
+                    },
+                    "modelVersion": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "movie": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "number"
+                              },
+                              "tmdbId": {
+                                "type": "number"
+                              },
+                              "imdbId": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "originalTitle": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "overview": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseDate": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseYear": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "runtime": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "genres": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string"
+                                    },
+                                    "label": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "label"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "posterUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "backdropUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "popularity": {
+                                "nullable": true,
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "tmdbId",
+                              "imdbId",
+                              "title",
+                              "originalTitle",
+                              "overview",
+                              "releaseDate",
+                              "releaseYear",
+                              "runtime",
+                              "genres",
+                              "posterUrl",
+                              "backdropUrl",
+                              "popularity"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "score": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "movie",
+                          "score"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "modelVersion",
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Recomendados pra você (sem login: populares)",
+        "tags": [
+          "recomendação"
+        ]
+      }
+    },
+    "/users/similar": {
+      "get": {
+        "operationId": "RecommendationsController_similarUsers",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "userId": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "displayName": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "avatarUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "similarity": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "userId",
+                      "username",
+                      "displayName",
+                      "avatarUrl",
+                      "similarity"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Usuários com gosto parecido com o seu",
+        "tags": [
+          "recomendação"
+        ]
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "MeController_profile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "avatarUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "favoriteGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "favoriteMovies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "needsWelcome": {
+                      "type": "boolean",
+                      "description": "true no primeiro acesso, até concluir a boas-vindas"
+                    },
+                    "couple": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "active"
+                          ]
+                        },
+                        "requestedByMe": {
+                          "type": "boolean"
+                        },
+                        "partner": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "username": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "avatarUrl": {
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "username",
+                            "displayName",
+                            "avatarUrl"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "requestedByMe",
+                        "partner"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username",
+                    "displayName",
+                    "avatarUrl",
+                    "favoriteGenres",
+                    "favoriteMovies",
+                    "needsWelcome",
+                    "couple",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Me",
+          "perfil"
+        ]
+      },
+      "patch": {
+        "operationId": "MeController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,20}$"
+                  },
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "avatarUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "avatarUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "favoriteGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "favoriteMovies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "needsWelcome": {
+                      "type": "boolean",
+                      "description": "true no primeiro acesso, até concluir a boas-vindas"
+                    },
+                    "couple": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "active"
+                          ]
+                        },
+                        "requestedByMe": {
+                          "type": "boolean"
+                        },
+                        "partner": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "username": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "avatarUrl": {
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "username",
+                            "displayName",
+                            "avatarUrl"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "requestedByMe",
+                        "partner"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username",
+                    "displayName",
+                    "avatarUrl",
+                    "favoriteGenres",
+                    "favoriteMovies",
+                    "needsWelcome",
+                    "couple",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "409": {
+            "description": "username em uso"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Me",
+          "perfil"
+        ]
+      }
+    },
+    "/me/taste": {
+      "put": {
+        "operationId": "MeController_taste",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "genres": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "movieIds": {
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "completeWelcome": {
+                    "description": "marca o fim da tela de boas-vindas",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "genres",
+                  "movieIds"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "avatarUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "favoriteGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "favoriteMovies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "needsWelcome": {
+                      "type": "boolean",
+                      "description": "true no primeiro acesso, até concluir a boas-vindas"
+                    },
+                    "couple": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "active"
+                          ]
+                        },
+                        "requestedByMe": {
+                          "type": "boolean"
+                        },
+                        "partner": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "username": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "avatarUrl": {
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "username",
+                            "displayName",
+                            "avatarUrl"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "requestedByMe",
+                        "partner"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username",
+                    "displayName",
+                    "avatarUrl",
+                    "favoriteGenres",
+                    "favoriteMovies",
+                    "needsWelcome",
+                    "couple",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "Filme não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Gêneros e filmes favoritos (perfil e tela de boas-vindas)",
+        "tags": [
+          "Me",
+          "perfil"
+        ]
+      }
+    },
+    "/me/couple": {
+      "put": {
+        "operationId": "MeController_couple",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,20}$"
+                  }
+                },
+                "required": [
+                  "username"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "avatarUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "favoriteGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "favoriteMovies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "needsWelcome": {
+                      "type": "boolean",
+                      "description": "true no primeiro acesso, até concluir a boas-vindas"
+                    },
+                    "couple": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "active"
+                          ]
+                        },
+                        "requestedByMe": {
+                          "type": "boolean"
+                        },
+                        "partner": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "username": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "avatarUrl": {
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "username",
+                            "displayName",
+                            "avatarUrl"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "requestedByMe",
+                        "partner"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username",
+                    "displayName",
+                    "avatarUrl",
+                    "favoriteGenres",
+                    "favoriteMovies",
+                    "needsWelcome",
+                    "couple",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "username não encontrado"
+          },
+          "409": {
+            "description": "você ou a outra pessoa já tem um par"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Convida um par pelo username. Convite cruzado ativa o casal.",
+        "tags": [
+          "Me",
+          "casal"
+        ]
+      },
+      "delete": {
+        "operationId": "MeController_unlinkCouple",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Desfaz o casal",
+        "tags": [
+          "Me",
+          "casal"
+        ]
+      }
+    },
+    "/me/couple/accept": {
+      "post": {
+        "operationId": "MeController_acceptCouple",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "avatarUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "favoriteGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "favoriteMovies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "needsWelcome": {
+                      "type": "boolean",
+                      "description": "true no primeiro acesso, até concluir a boas-vindas"
+                    },
+                    "couple": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "active"
+                          ]
+                        },
+                        "requestedByMe": {
+                          "type": "boolean"
+                        },
+                        "partner": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "username": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "avatarUrl": {
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "username",
+                            "displayName",
+                            "avatarUrl"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "requestedByMe",
+                        "partner"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username",
+                    "displayName",
+                    "avatarUrl",
+                    "favoriteGenres",
+                    "favoriteMovies",
+                    "needsWelcome",
+                    "couple",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "nenhum convite pendente"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Aceita o convite de casal",
+        "tags": [
+          "Me",
+          "casal"
+        ]
+      }
+    },
+    "/me/favorites": {
+      "get": {
+        "operationId": "MeController_favorites",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "tmdbId": {
+                        "type": "number"
+                      },
+                      "imdbId": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "originalTitle": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "overview": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseDate": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseYear": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "runtime": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "genres": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "label"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "posterUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "backdropUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "popularity": {
+                        "nullable": true,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "tmdbId",
+                      "imdbId",
+                      "title",
+                      "originalTitle",
+                      "overview",
+                      "releaseDate",
+                      "releaseYear",
+                      "runtime",
+                      "genres",
+                      "posterUrl",
+                      "backdropUrl",
+                      "popularity"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Favoritos, do mais recente ao mais antigo",
+        "tags": [
+          "Me",
+          "favoritos"
+        ]
+      }
+    },
+    "/me/favorites/{id}": {
+      "put": {
+        "operationId": "MeController_addFavorite",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Me",
+          "favoritos"
+        ]
+      },
+      "delete": {
+        "operationId": "MeController_removeFavorite",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Me",
+          "favoritos"
+        ]
+      }
+    },
+    "/me/ratings": {
+      "get": {
+        "operationId": "MeController_ratings",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "movie": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "score": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "movie",
+                      "score"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Notas, da atualização mais recente à mais antiga",
+        "tags": [
+          "Me",
+          "notas"
+        ]
+      }
+    },
+    "/me/ratings/{id}": {
+      "put": {
+        "operationId": "MeController_rate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "score": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "score"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Me",
+          "notas"
+        ]
+      },
+      "delete": {
+        "operationId": "MeController_removeRating",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Me",
+          "notas"
+        ]
+      }
+    },
+    "/users/{username}/suggestions": {
+      "post": {
+        "operationId": "SuggestionsController_send",
+        "parameters": [
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{3,20}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "movieId": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "movieId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "friend",
+                        "system"
+                      ],
+                      "description": "friend = a pessoa mandou; system = o Cinex propôs"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "sent"
+                      ],
+                      "description": "draft espera a pessoa reenviar; sent já foi"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "movie": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "tmdbId": {
+                          "type": "number"
+                        },
+                        "imdbId": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "originalTitle": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "overview": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "releaseDate": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "releaseYear": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "runtime": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "genres": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "label"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "posterUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "backdropUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "popularity": {
+                          "nullable": true,
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "tmdbId",
+                        "imdbId",
+                        "title",
+                        "originalTitle",
+                        "overview",
+                        "releaseDate",
+                        "releaseYear",
+                        "runtime",
+                        "genres",
+                        "posterUrl",
+                        "backdropUrl",
+                        "popularity"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "from": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "avatarUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "username",
+                        "displayName",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "to": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "avatarUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "username",
+                        "displayName",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "parentId": {
+                      "nullable": true,
+                      "description": "sugestão recebida que originou este rascunho",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "origin",
+                    "status",
+                    "createdAt",
+                    "movie",
+                    "from",
+                    "to",
+                    "parentId"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "não é possível sugerir para si mesmo"
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "usuário ou filme não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Envia um filme para outra pessoa",
+        "tags": [
+          "sugestões"
+        ]
+      }
+    },
+    "/users/{username}/suggestion-ideas": {
+      "get": {
+        "operationId": "SuggestionsController_ideas",
+        "parameters": [
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{3,20}$"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "movies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "movies"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "usuário não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Filmes que você pode sugerir para essa pessoa",
+        "tags": [
+          "sugestões"
+        ]
+      }
+    },
+    "/me/suggestions": {
+      "get": {
+        "operationId": "MeSuggestionsController_inbox",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "received": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "origin": {
+                            "type": "string",
+                            "enum": [
+                              "friend",
+                              "system"
+                            ],
+                            "description": "friend = a pessoa mandou; system = o Cinex propôs"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "draft",
+                              "sent"
+                            ],
+                            "description": "draft espera a pessoa reenviar; sent já foi"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "movie": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "number"
+                              },
+                              "tmdbId": {
+                                "type": "number"
+                              },
+                              "imdbId": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "originalTitle": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "overview": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseDate": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseYear": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "runtime": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "genres": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string"
+                                    },
+                                    "label": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "label"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "posterUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "backdropUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "popularity": {
+                                "nullable": true,
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "tmdbId",
+                              "imdbId",
+                              "title",
+                              "originalTitle",
+                              "overview",
+                              "releaseDate",
+                              "releaseYear",
+                              "runtime",
+                              "genres",
+                              "posterUrl",
+                              "backdropUrl",
+                              "popularity"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "from": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "username": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "displayName": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "avatarUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "username",
+                              "displayName",
+                              "avatarUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "to": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "username": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "displayName": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "avatarUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "username",
+                              "displayName",
+                              "avatarUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "parentId": {
+                            "nullable": true,
+                            "description": "sugestão recebida que originou este rascunho",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "origin",
+                          "status",
+                          "createdAt",
+                          "movie",
+                          "from",
+                          "to",
+                          "parentId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "drafts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "origin": {
+                            "type": "string",
+                            "enum": [
+                              "friend",
+                              "system"
+                            ],
+                            "description": "friend = a pessoa mandou; system = o Cinex propôs"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "draft",
+                              "sent"
+                            ],
+                            "description": "draft espera a pessoa reenviar; sent já foi"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "movie": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "number"
+                              },
+                              "tmdbId": {
+                                "type": "number"
+                              },
+                              "imdbId": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "originalTitle": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "overview": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseDate": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseYear": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "runtime": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "genres": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string"
+                                    },
+                                    "label": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "label"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "posterUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "backdropUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "popularity": {
+                                "nullable": true,
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "tmdbId",
+                              "imdbId",
+                              "title",
+                              "originalTitle",
+                              "overview",
+                              "releaseDate",
+                              "releaseYear",
+                              "runtime",
+                              "genres",
+                              "posterUrl",
+                              "backdropUrl",
+                              "popularity"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "from": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "username": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "displayName": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "avatarUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "username",
+                              "displayName",
+                              "avatarUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "to": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "username": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "displayName": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "avatarUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "username",
+                              "displayName",
+                              "avatarUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "parentId": {
+                            "nullable": true,
+                            "description": "sugestão recebida que originou este rascunho",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "origin",
+                          "status",
+                          "createdAt",
+                          "movie",
+                          "from",
+                          "to",
+                          "parentId"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "received",
+                    "drafts"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Sugestões recebidas e rascunhos para reenviar",
+        "tags": [
+          "sugestões"
+        ]
+      }
+    },
+    "/me/suggestions/{id}/send": {
+      "post": {
+        "operationId": "MeSuggestionsController_forward",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "friend",
+                        "system"
+                      ],
+                      "description": "friend = a pessoa mandou; system = o Cinex propôs"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "draft",
+                        "sent"
+                      ],
+                      "description": "draft espera a pessoa reenviar; sent já foi"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "movie": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "tmdbId": {
+                          "type": "number"
+                        },
+                        "imdbId": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "originalTitle": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "overview": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "releaseDate": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "releaseYear": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "runtime": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "genres": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "label"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "posterUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "backdropUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "popularity": {
+                          "nullable": true,
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "tmdbId",
+                        "imdbId",
+                        "title",
+                        "originalTitle",
+                        "overview",
+                        "releaseDate",
+                        "releaseYear",
+                        "runtime",
+                        "genres",
+                        "posterUrl",
+                        "backdropUrl",
+                        "popularity"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "from": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "avatarUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "username",
+                        "displayName",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "to": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "avatarUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "username",
+                        "displayName",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "parentId": {
+                      "nullable": true,
+                      "description": "sugestão recebida que originou este rascunho",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "origin",
+                    "status",
+                    "createdAt",
+                    "movie",
+                    "from",
+                    "to",
+                    "parentId"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "rascunho não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Envia um rascunho que o Cinex propôs",
+        "tags": [
+          "sugestões"
+        ]
+      }
+    },
+    "/users/{username}": {
+      "get": {
+        "operationId": "UsersController_wall",
+        "parameters": [
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{3,20}$",
+              "minLength": 3,
+              "maxLength": 20
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "displayName": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "avatarUrl": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "followedByMe": {
+                      "type": "boolean",
+                      "description": "o visitante logado segue este perfil"
+                    },
+                    "counts": {
+                      "type": "object",
+                      "properties": {
+                        "ratings": {
+                          "type": "number"
+                        },
+                        "comments": {
+                          "type": "number"
+                        },
+                        "followers": {
+                          "type": "number"
+                        },
+                        "following": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "ratings",
+                        "comments",
+                        "followers",
+                        "following"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "favoriteMovies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tmdbId": {
+                            "type": "number"
+                          },
+                          "imdbId": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "originalTitle": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "overview": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseDate": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "releaseYear": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "runtime": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "genres": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "key",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "posterUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "backdropUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "popularity": {
+                            "nullable": true,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tmdbId",
+                          "imdbId",
+                          "title",
+                          "originalTitle",
+                          "overview",
+                          "releaseDate",
+                          "releaseYear",
+                          "runtime",
+                          "genres",
+                          "posterUrl",
+                          "backdropUrl",
+                          "popularity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "latestRatings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "movie": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "number"
+                              },
+                              "tmdbId": {
+                                "type": "number"
+                              },
+                              "imdbId": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "originalTitle": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "overview": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseDate": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseYear": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "runtime": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "genres": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string"
+                                    },
+                                    "label": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "label"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "posterUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "backdropUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "popularity": {
+                                "nullable": true,
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "tmdbId",
+                              "imdbId",
+                              "title",
+                              "originalTitle",
+                              "overview",
+                              "releaseDate",
+                              "releaseYear",
+                              "runtime",
+                              "genres",
+                              "posterUrl",
+                              "backdropUrl",
+                              "popularity"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "score": {
+                            "type": "number"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "movie",
+                          "score",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "latestComments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "body": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "movie": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "number"
+                              },
+                              "tmdbId": {
+                                "type": "number"
+                              },
+                              "imdbId": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "originalTitle": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "overview": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseDate": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "releaseYear": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "runtime": {
+                                "nullable": true,
+                                "type": "number"
+                              },
+                              "genres": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string"
+                                    },
+                                    "label": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key",
+                                    "label"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "posterUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "backdropUrl": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "popularity": {
+                                "nullable": true,
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "tmdbId",
+                              "imdbId",
+                              "title",
+                              "originalTitle",
+                              "overview",
+                              "releaseDate",
+                              "releaseYear",
+                              "runtime",
+                              "genres",
+                              "posterUrl",
+                              "backdropUrl",
+                              "popularity"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "body",
+                          "createdAt",
+                          "movie"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "username",
+                    "displayName",
+                    "avatarUrl",
+                    "followedByMe",
+                    "counts",
+                    "favoriteMovies",
+                    "latestRatings",
+                    "latestComments"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Usuário não encontrado"
+          }
+        },
+        "summary": "Mural público do usuário",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/users/{username}/follow": {
+      "put": {
+        "operationId": "UsersController_follow",
+        "parameters": [
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{3,20}$",
+              "minLength": 3,
+              "maxLength": 20
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "não é possível seguir a si mesmo"
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "Usuário não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Seguir usuário. Repetir a chamada não duplica.",
+        "tags": [
+          "social"
+        ]
+      },
+      "delete": {
+        "operationId": "UsersController_unfollow",
+        "parameters": [
+          {
+            "name": "username",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]{3,20}$",
+              "minLength": 3,
+              "maxLength": 20
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "não é possível seguir a si mesmo"
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "Usuário não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Deixar de seguir",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/me/watchlist": {
+      "get": {
+        "operationId": "SocialMeController_watchlist",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "tmdbId": {
+                        "type": "number"
+                      },
+                      "imdbId": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "originalTitle": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "overview": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseDate": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseYear": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "runtime": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "genres": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "label"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "posterUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "backdropUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "popularity": {
+                        "nullable": true,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "tmdbId",
+                      "imdbId",
+                      "title",
+                      "originalTitle",
+                      "overview",
+                      "releaseDate",
+                      "releaseYear",
+                      "runtime",
+                      "genres",
+                      "posterUrl",
+                      "backdropUrl",
+                      "popularity"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Filmes que quero assistir, do mais recente ao mais antigo",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/me/watchlist/{id}": {
+      "put": {
+        "operationId": "SocialMeController_addWatchlist",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "Filme não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Adicionar filme à watchlist. Repetir a chamada não duplica.",
+        "tags": [
+          "social"
+        ]
+      },
+      "delete": {
+        "operationId": "SocialMeController_removeWatchlist",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tirar filme da watchlist",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/me/watched": {
+      "get": {
+        "operationId": "SocialMeController_watched",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "number"
+                      },
+                      "tmdbId": {
+                        "type": "number"
+                      },
+                      "imdbId": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "originalTitle": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "overview": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseDate": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "releaseYear": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "runtime": {
+                        "nullable": true,
+                        "type": "number"
+                      },
+                      "genres": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "label"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "posterUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "backdropUrl": {
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "popularity": {
+                        "nullable": true,
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "tmdbId",
+                      "imdbId",
+                      "title",
+                      "originalTitle",
+                      "overview",
+                      "releaseDate",
+                      "releaseYear",
+                      "runtime",
+                      "genres",
+                      "posterUrl",
+                      "backdropUrl",
+                      "popularity"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Filmes que já assisti, do mais recente ao mais antigo",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/me/watched/{id}": {
+      "put": {
+        "operationId": "SocialMeController_markWatched",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "Filme não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Marcar filme como assistido. Sai da watchlist se estava nela.",
+        "tags": [
+          "social"
+        ]
+      },
+      "delete": {
+        "operationId": "SocialMeController_removeWatched",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Tirar filme da lista de assistidos",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/me/comments/{id}": {
+      "delete": {
+        "operationId": "SocialMeController_deleteComment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "Comentário não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Apagar o próprio comentário",
+        "tags": [
+          "social"
+        ]
+      }
+    },
+    "/movies/{id}/comments": {
+      "get": {
+        "operationId": "MovieCommentsController_comments",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 20,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      },
+                      "createdAt": {
+                        "type": "string"
+                      },
+                      "user": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "username": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "displayName": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "avatarUrl": {
+                            "nullable": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "username",
+                          "displayName",
+                          "avatarUrl"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "body",
+                      "createdAt",
+                      "user"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Comentários do filme, do mais novo ao mais antigo",
+        "tags": [
+          "social"
+        ]
+      },
+      "post": {
+        "operationId": "MovieCommentsController_add",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "body"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "body": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "displayName": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "avatarUrl": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "username",
+                        "displayName",
+                        "avatarUrl"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "body",
+                    "createdAt",
+                    "user"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Login necessário"
+          },
+          "404": {
+            "description": "Filme não encontrado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Comentar em um filme",
+        "tags": [
+          "social"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Cinex API",
+    "description": "Filmes, favoritos, notas e recomendações",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {}
+  }
+}
